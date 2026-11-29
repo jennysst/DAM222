@@ -1,11 +1,29 @@
 import React, { useState } from 'react';
 import { SafeAreaView, View, Text, StyleSheet, Pressable, Modal, } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
-
+import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
+import { eliminarUsuario } from '../repositories/usuariosRepository';
+import { buscarUsuario } from '../repositories/usuariosRepository';
 
 export default function DetalleUsuarioScreen() {
 
-    const{id, nombre, edad} = useLocalSearchParams();
+    const{id} = useLocalSearchParams();
+    const[nombre, setNombre] = useState('');
+    const[edad, setEdad]= useState('')
+
+    useFocusEffect(
+        React.useCallback(()=>{
+            const obtenerUsuario = async() =>{
+                const usuario = await buscarUsuario(Number(id));
+                if(usuario){
+                    setNombre(usuario.nombre);
+                    setEdad(usuario.edad);
+                }
+            }
+            obtenerUsuario();
+        }, [id])
+    );
+
+
     const actualizarUsuario = ()=>{
         router.push({pathname: '/actualiza', 
                     params:{id: id, nombre: nombre, edad: edad}})
@@ -18,9 +36,11 @@ export default function DetalleUsuarioScreen() {
 
 
     // Confirmar la eliminación
-    const confirmarEliminacion = () => {
+    const confirmarEliminacion = async () => {
         console.log('Eliminar usuario:', id);
+        await eliminarUsuario(id);
         setModalVisible(false);
+        router.back();
     };
 
 
@@ -206,7 +226,7 @@ const styles = StyleSheet.create({
     },
 
     botonActualizar: {
-        backgroundColor: '#FACC15',
+        backgroundColor: '#c6b366',
         paddingVertical: 10,
         borderRadius: 8,
         alignItems: 'center',
@@ -220,7 +240,7 @@ const styles = StyleSheet.create({
     },
 
     botonEliminar: {
-        backgroundColor: '#DC2626',
+        backgroundColor: '#a73c3c',
         paddingVertical: 10,
         borderRadius: 8,
         alignItems: 'center',

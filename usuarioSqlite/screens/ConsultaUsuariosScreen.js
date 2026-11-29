@@ -2,14 +2,24 @@ import React from 'react';
 import {
   SafeAreaView, View, Text, FlatList, StyleSheet, Pressable
 } from 'react-native';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { useState } from 'react';
+import { obtenerUsuarios } from '../repositories/usuariosRepository';
+
 
 export default function ConsultaUsuariosScreen() {
 
-  const usuarios = [
-    { id: '1', nombre: 'Isay Guerra', edad: 22 },
-    { id: '2', nombre: 'Ana López', edad: 19 },
-  ];
+  const[usuarios, setUsuarios] = useState([]);
+
+  useFocusEffect(
+    React.useCallback(()=>{
+      const listarUsuarios = async ()=>{
+        const datos = await obtenerUsuarios();
+        setUsuarios(datos);
+      }
+      listarUsuarios();
+    }, [])
+  );
 
   const renderTarjeta = ({ item }) => (
     <Pressable
@@ -81,7 +91,7 @@ const styles = StyleSheet.create({
   nombre: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#2563EB',
+    color: '#eb2553',
   },
 
   linea: {

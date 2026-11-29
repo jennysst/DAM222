@@ -1,9 +1,19 @@
 import React, { useState } from 'react';
-import {View,SafeAreaView,Text,TextInput,Pressable,StyleSheet,} from 'react-native';
+import { View, SafeAreaView, Text, TextInput, Pressable, StyleSheet, } from 'react-native';
+import { guardarUsuario } from '../services/usuariosService';
 
 export default function App() {
   const [nombre, setNombre] = useState('');
   const [edad, setEdad] = useState('');
+
+  const guardando = async () => {
+    const resultado = await guardarUsuario(nombre, edad);
+    if (resultado) {
+      setNombre('');
+      setEdad('');
+    }
+
+  }
 
   return (
     <SafeAreaView style={styles.container}>
@@ -29,7 +39,8 @@ export default function App() {
           onChangeText={setEdad}
         />
 
-        <Pressable style={styles.boton}>
+        <Pressable style={styles.boton}
+          onPress={guardando}>
           <Text style={styles.textoBoton}>
             Agregar Usuario
           </Text>
@@ -56,7 +67,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     padding: 25,
     borderRadius: 15,
-    elevation: 5, 
+    elevation: 5,
     shadowColor: '#000',
     shadowOpacity: 0.15,
     shadowRadius: 8,
@@ -86,7 +97,7 @@ const styles = StyleSheet.create({
   },
 
   boton: {
-    backgroundColor: '#29bb0c',
+    backgroundColor: '#bb0c38',
     paddingVertical: 15,
     borderRadius: 10,
     alignItems: 'center',

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { SafeAreaView, View, Text, TextInput, Pressable, StyleSheet, } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
-
+import { actualizarUsuario } from '../services/usuariosService';
 
 export default function ActualizarUsuarioScreen() {
 
@@ -9,8 +9,11 @@ export default function ActualizarUsuarioScreen() {
 
     const[nombre, setNombre] = useState(params.nombre);
     const[edad, setEdad] = useState(params.edad);
+    const id = params.id;
 
-    const actualizarUsuario = ()=>{}
+    const guardarCambios = async()=>{
+        await actualizarUsuario(id, nombre, edad);
+    }
 
 
 
@@ -49,7 +52,7 @@ export default function ActualizarUsuarioScreen() {
 
                 <Pressable
                     style={styles.boton}
-                    onPress={actualizarUsuario}
+                    onPress={guardarCambios}
                 >
                     <Text style={styles.textoBoton}>
                         Guardar cambios
@@ -102,7 +105,7 @@ const styles = StyleSheet.create({
     },
 
     boton: {
-        backgroundColor: '#FACC15',
+        backgroundColor: '#c6b366',
         paddingVertical: 12,
         borderRadius: 8,
         alignItems: 'center',
